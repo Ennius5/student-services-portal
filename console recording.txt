@@ -1,0 +1,399 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Try the new cross-platform PowerShell https://aka.ms/pscore6
+
+PS C:\Windows\system32> cd /d D:/
+Set-Location : A positional parameter cannot be found that accepts argument 'D:/'.
+At line:1 char:1
++ cd /d D:/
++ ~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Set-Location], ParameterBindingException
+    + FullyQualifiedErrorId : PositionalParameterNotFound,Microsoft.PowerShell.Commands.SetLocationCommand
+
+PS C:\Windows\system32> cd D:/
+PS D:\> cd D:\SpecialTopics\
+PS D:\SpecialTopics> mkdir student-services-portal
+
+
+    Directory: D:\SpecialTopics
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         8/18/2026  11:02 AM                student-services-portal
+
+
+PS D:\SpecialTopics> cd .\student-services-portal\
+PS D:\SpecialTopics\student-services-portal> pnpm init -y
+Wrote to D:\SpecialTopics\student-services-portal\package.json
+
+{
+  "name": "student-services-portal",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.22.0",
+      "onFail": "download"
+    }
+  },
+  "type": "module"
+}
+PS D:\SpecialTopics\student-services-portal> pnpm add typescript -D
+Packages: +2
+++
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: D:\.pnpm-store\v11
+  Virtual store is at:             node_modules/.pnpm
+Downloading @typescript/typescript-win32-x64@7.0.2: 9.77 MB/9.77 MB, done
+Progress: resolved 21, reused 0, downloaded 2, added 2, done
+
+devDependencies:
++ typescript 7.0.2
+
+Done in 16.8s using pnpm v11.22.0
+PS D:\SpecialTopics\student-services-portal> pnpm install -g typescript
+Packages: +2
+++
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: C:\Users\Ethan Campomanes\AppData\Local\pnpm\store\v11
+  Virtual store is at:             C:/Users/Ethan Campomanes/AppData/Local/pnpm/store/v11/links
+Downloading @typescript/typescript-win32-x64@7.0.2: 9.77 MB/9.77 MB, done
+Progress: resolved 21, reused 0, downloaded 2, added 2, done
+
+global:
++ typescript 7.0.2
+
+Done in 11.3s using pnpm v11.22.0
+PS D:\SpecialTopics\student-services-portal> pnpm tsc --init
+
+Created a new tsconfig.json
+                                                                                                                     TS
+You can learn more at https://aka.ms/tsconfig
+PS D:\SpecialTopics\student-services-portal> tsc
+error TS2688: Cannot find type definition file for 'node'.
+  The file is in the program because:
+    Entry point of type library 'node' specified in compilerOptions
+  tsconfig.json:15:15 - File is entry point of type library specified here.
+    15     "types": ["node"],
+                     ~~~~~~
+
+
+Found 1 error.
+
+PS D:\SpecialTopics\student-services-portal> tsc
+PS D:\SpecialTopics\student-services-portal> node dist/index.js
+PS D:\SpecialTopics\student-services-portal> tsx
+tsx : The term 'tsx' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of
+the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ tsx
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (tsx:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\SpecialTopics\student-services-portal> tsc
+src/index.ts:19:1 - error TS2584: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.
+
+19 console.log(formatStudent(sampleStudent));
+   ~~~~~~~
+
+
+Found 1 error in src/index.ts:19
+
+PS D:\SpecialTopics\student-services-portal> pnpm install --save-dev @types/node
+✓ Lockfile passes supply-chain policies (verified 12m ago)
+Packages: +2
+++
+Progress: resolved 23, reused 2, downloaded 2, added 2, done
+
+devDependencies:
++ @types/node 26.2.0
+
+Done in 3.8s using pnpm v11.22.0
+PS D:\SpecialTopics\student-services-portal> pnpm tsx src/index.ts
+'tsx' is not recognized as an internal or external command,
+operable program or batch file.
+[ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL] Command "tsx" not found
+
+Did you mean "pnpm test"?
+PS D:\SpecialTopics\student-services-portal> pnpm tsc src/index.ts
+error TS5112: tsconfig.json is present but will not be loaded if files are specified on commandline. Use '--ignoreConfig' to skip this error.
+PS D:\SpecialTopics\student-services-portal> tsc src/index.ts
+error TS5112: tsconfig.json is present but will not be loaded if files are specified on commandline. Use '--ignoreConfig' to skip this error.
+PS D:\SpecialTopics\student-services-portal> tsc
+src/index.ts:19:1 - error TS2584: Cannot find name 'console'. Do you need to change your target library? Try changing the 'lib' compiler option to include 'dom'.
+
+19 console.log(formatStudent(sampleStudent));
+   ~~~~~~~
+
+
+Found 1 error in src/index.ts:19
+
+PS D:\SpecialTopics\student-services-portal> pnpm add -D tsx
+✓ Lockfile passes supply-chain policies (verified 1m ago)
+[WARN] Request took 11512ms: https://registry.npmjs.org/@esbuild%2Flinux-riscv64
+[WARN] Request took 11977ms: https://registry.npmjs.org/@esbuild%2Fdarwin-arm64
+Packages: +3
++++
+Progress: resolved 52, reused 4, downloaded 3, added 3, done
+
+devDependencies:
++ tsx 4.23.12
+
+[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: esbuild@0.28.2
+
+Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.
+PS D:\SpecialTopics\student-services-portal> pnpm tsx src/index.ts
+✓ Lockfile passes supply-chain policies (verified 19s ago)
+Lockfile is up to date, resolution step is skipped
+Already up to date
+[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: esbuild@0.28.2
+
+Run "pnpm approve-builds" to pick which dependencies should be allowed to run scripts.
+[ERROR] Command failed with exit code 1: "C:\Users\Ethan Campomanes\AppData\Local\pnpm\global\v11\933b1afb8467659abb23695dcb8cd7f3bad564cb27bb5c6843b75f41ac97b974\node_modules\@pnpm\exe\pnpm.exe" install
+
+pnpm: Command failed with exit code 1: "C:\Users\Ethan Campomanes\AppData\Local\pnpm\global\v11\933b1afb8467659abb23695dcb8cd7f3bad564cb27bb5c6843b75f41ac97b974\node_modules\@pnpm\exe\pnpm.exe" install
+    at getFinalError (file:///C:/Users/Ethan%20Campomanes/AppData/Local/pnpm/store/v11/links/@pnpm/exe/directory/f91d609fecfacfe6e1c377d40b1a68ff7f60489dd70e021448411477d121dd58/node_modules/@pnpm/exe/dist/pnpm.mjs:89203:14)
+    at makeError (file:///C:/Users/Ethan%20Campomanes/AppData/Local/pnpm/store/v11/links/@pnpm/exe/directory/f91d609fecfacfe6e1c377d40b1a68ff7f60489dd70e021448411477d121dd58/node_modules/@pnpm/exe/dist/pnpm.mjs:91510:21)
+    at getSyncResult (file:///C:/Users/Ethan%20Campomanes/AppData/Local/pnpm/store/v11/links/@pnpm/exe/directory/f91d609fecfacfe6e1c377d40b1a68ff7f60489dd70e021448411477d121dd58/node_modules/@pnpm/exe/dist/pnpm.mjs:93354:10)
+    at spawnSubprocessSync (file:///C:/Users/Ethan%20Campomanes/AppData/Local/pnpm/store/v11/links/@pnpm/exe/directory/f91d609fecfacfe6e1c377d40b1a68ff7f60489dd70e021448411477d121dd58/node_modules/@pnpm/exe/dist/pnpm.mjs:93314:14)
+    at execaCoreSync (file:///C:/Users/Ethan%20Campomanes/AppData/Local/pnpm/store/v11/links/@pnpm/exe/directory/f91d609fecfacfe6e1c377d40b1a68ff7f60489dd70e021448411477d121dd58/node_modules/@pnpm/exe/dist/pnpm.mjs:93244:23)
+    at callBoundExeca (file:///C:/Users/Ethan%20Campomanes/AppData/Local/pnpm/store/v11/links/@pnpm/exe/directory/f91d609fecfacfe6e1c377d40b1a68ff7f60489dd70e021448411477d121dd58/node_modules/@pnpm/exe/dist/pnpm.mjs:95772:23)
+    at boundExeca (file:///C:/Users/Ethan%20Campomanes/AppData/Local/pnpm/store/v11/links/@pnpm/exe/directory/f91d609fecfacfe6e1c377d40b1a68ff7f60489dd70e021448411477d121dd58/node_modules/@pnpm/exe/dist/pnpm.mjs:95749:49)
+    at sync2 (file:///C:/Users/Ethan%20Campomanes/AppData/Local/pnpm/store/v11/links/@pnpm/exe/directory/f91d609fecfacfe6e1c377d40b1a68ff7f60489dd70e021448411477d121dd58/node_modules/@pnpm/exe/dist/pnpm.mjs:95908:10)
+    at runPnpmCli (file:///C:/Users/Ethan%20Campomanes/AppData/Local/pnpm/store/v11/links/@pnpm/exe/directory/f91d609fecfacfe6e1c377d40b1a68ff7f60489dd70e021448411477d121dd58/node_modules/@pnpm/exe/dist/pnpm.mjs:271521:5)
+    at runDepsStatusCheck (file:///C:/Users/Ethan%20Campomanes/AppData/Local/pnpm/store/v11/links/@pnpm/exe/directory/f91d609fecfacfe6e1c377d40b1a68ff7f60489dd70e021448411477d121dd58/node_modules/@pnpm/exe/dist/pnpm.mjs:273323:7)
+PS D:\SpecialTopics\student-services-portal> pnpm approve-builds
+√ Choose which packages to build (Press <space> to select, <a> to toggle all, <i> to invert selection)
+All packages were added to allowBuilds with value false.
+PS D:\SpecialTopics\student-services-portal> pnpm tsx src/index.ts
+✓ Lockfile passes supply-chain policies (verified 1m ago)
+Lockfile is up to date, resolution step is skipped
+Already up to date
+Done in 555ms using pnpm v11.22.0
+1 - Handler Walter (active)
+PS D:\SpecialTopics\student-services-portal> pnpm tsx src/index.ts
+1 - Handler Walter (active)
+PS D:\SpecialTopics\student-services-portal> pnpm tsx src/index.ts
+1 - Handler Walter (active)
+Valid Data Incoming:
+D:\SpecialTopics\student-services-portal\src\index.ts:15
+    return (
+    ^
+
+ReferenceError: oj is not defined
+    at isStudent (D:\SpecialTopics\student-services-portal\src\index.ts:15:5)
+    at validateDataifStudent (D:\SpecialTopics\student-services-portal\src\index.ts:64:9)
+    at <anonymous> (D:\SpecialTopics\student-services-portal\src\index.ts:72:1)
+    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)
+    at async node:internal/modules/esm/loader:639:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.15.0
+PS D:\SpecialTopics\student-services-portal> pnpm tsx src/index.ts
+1 - Handler Walter (active)
+Valid Data Incoming:
+D:\SpecialTopics\student-services-portal\src\index.ts:15
+    return (
+    ^
+
+ReferenceError: oj is not defined
+    at isStudent (D:\SpecialTopics\student-services-portal\src\index.ts:15:5)
+    at validateDataifStudent (D:\SpecialTopics\student-services-portal\src\index.ts:64:9)
+    at <anonymous> (D:\SpecialTopics\student-services-portal\src\index.ts:72:1)
+    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)
+    at async node:internal/modules/esm/loader:639:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.15.0
+PS D:\SpecialTopics\student-services-portal> pnpm tsx src/index.ts
+1 - Handler Walter (active)
+Valid Data Incoming:
+Invalid Data!
+Invalid Data Incoming:
+Invalid Data!
+PS D:\SpecialTopics\student-services-portal> pnpm tsx src/index.ts
+1 - Handler Walter (active)
+Valid Data Incoming:
+Alicia Keys  is Valid
+Invalid Data Incoming:
+Invalid Data!
+PS D:\SpecialTopics\student-services-portal> pnpm add -D eslint prettier eslint-config-prettier @typescript-eslint/parser @typescript-eslint/eslint-plugin typescript-eslint
+✓ Lockfile passes supply-chain policies (verified 29m ago)
+[WARN] Tarball download average speed 2 KiB/s (size 3 KiB) is below 50 KiB/s: https://registry.npmjs.org/glob-parent/-/glob-parent-6.0.2.tgz (GET)
+[WARN] Tarball download average speed 21 KiB/s (size 36 KiB) is below 50 KiB/s: https://registry.npmjs.org/eslint-scope/-/eslint-scope-9.1.2.tgz (GET)
+[WARN] Tarball download average speed 0 KiB/s (size 1 KiB) is below 50 KiB/s: https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-4.0.0.tgz (GET)
+[WARN] Tarball download average speed 33 KiB/s (size 49 KiB) is below 50 KiB/s: https://registry.npmjs.org/ts-api-utils/-/ts-api-utils-2.5.0.tgz (GET)
+[WARN] Tarball download average speed 8 KiB/s (size 24 KiB) is below 50 KiB/s: https://registry.npmjs.org/espree/-/espree-11.2.0.tgz (GET)
+[WARN] 3 other warnings
+Packages: +88
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 140, reused 7, downloaded 88, added 88, done
+[WARN] Issues with peer dependencies found. Run "pnpm peers check" to list them.
+
+devDependencies:
++ @typescript-eslint/eslint-plugin 8.67.0
++ @typescript-eslint/parser 8.67.0
++ eslint 10.8.1
++ eslint-config-prettier 10.1.8
++ prettier 3.9.6
++ typescript-eslint 8.67.0
+
+Done in 32.5s using pnpm v11.22.0
+PS D:\SpecialTopics\student-services-portal> pnpm run lint
+$ eslint .
+(node:11092) ESLintIgnoreWarning: The ".eslintignore" file is no longer supported. Switch to using the "ignores" property in "eslint.config.js": https://eslint.org/docs/latest/use/configure/migration-guide#ignore-files
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Oops! Something went wrong! :(
+
+ESLint: 10.8.1
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@eslint/js' imported from D:\SpecialTopics\student-services-portal\eslint.config.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+    at packageResolve (node:internal/modules/esm/resolve:764:81)
+    at moduleResolve (node:internal/modules/esm/resolve:855:18)
+    at defaultResolve (node:internal/modules/esm/resolve:988:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:697:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:714:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:746:52)
+    at #resolve (node:internal/modules/esm/loader:679:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:599:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:162:33)
+[ELIFECYCLE] Command failed with exit code 2.
+PS D:\SpecialTopics\student-services-portal> pnpm run lint:fix
+$ eslint . --fix
+(node:12244) ESLintIgnoreWarning: The ".eslintignore" file is no longer supported. Switch to using the "ignores" property in "eslint.config.js": https://eslint.org/docs/latest/use/configure/migration-guide#ignore-files
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Oops! Something went wrong! :(
+
+ESLint: 10.8.1
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@eslint/js' imported from D:\SpecialTopics\student-services-portal\eslint.config.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+    at packageResolve (node:internal/modules/esm/resolve:764:81)
+    at moduleResolve (node:internal/modules/esm/resolve:855:18)
+    at defaultResolve (node:internal/modules/esm/resolve:988:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:697:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:714:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:746:52)
+    at #resolve (node:internal/modules/esm/loader:679:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:599:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:162:33)
+[ELIFECYCLE] Command failed with exit code 2.
+PS D:\SpecialTopics\student-services-portal> pnpm run format
+$ prettier --write .
+.prettierrc 70ms
+dist/index.d.ts 109ms
+dist/index.js 28ms
+eslint.config.js 16ms
+package.json 4ms (unchanged)
+pnpm-lock.yaml 349ms
+pnpm-workspace.yaml 7ms (unchanged)
+src/index.ts 56ms
+tsconfig.json 6ms
+PS D:\SpecialTopics\student-services-portal> pnpm run format:check
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+PS D:\SpecialTopics\student-services-portal> pnpm run lint
+$ eslint .
+(node:14068) ESLintIgnoreWarning: The ".eslintignore" file is no longer supported. Switch to using the "ignores" property in "eslint.config.js": https://eslint.org/docs/latest/use/configure/migration-guide#ignore-files
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Oops! Something went wrong! :(
+
+ESLint: 10.8.1
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@eslint/js' imported from D:\SpecialTopics\student-services-portal\eslint.config.js
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+    at packageResolve (node:internal/modules/esm/resolve:764:81)
+    at moduleResolve (node:internal/modules/esm/resolve:855:18)
+    at defaultResolve (node:internal/modules/esm/resolve:988:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:697:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:714:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:746:52)
+    at #resolve (node:internal/modules/esm/loader:679:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:599:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:162:33)
+[ELIFECYCLE] Command failed with exit code 2.
+PS D:\SpecialTopics\student-services-portal> pnpm add -D @eslint/js
+✓ Lockfile passes supply-chain policies (verified 4m ago)
+Packages: +1
++
+Progress: resolved 141, reused 95, downloaded 1, added 1, done
+[WARN] Issues with peer dependencies found. Run "pnpm peers check" to list them.
+
+devDependencies:
++ @eslint/js 10.0.1
+
+Done in 2.4s using pnpm v11.22.0
+PS D:\SpecialTopics\student-services-portal> pnpm run lint
+$ eslint .
+typescript-eslint does not support TS 7.0.
+Please see https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0 to run typescript-eslint using the TS 6 API.
+See also https://github.com/typescript-eslint/typescript-eslint/issues/10940 for tracking typescript-eslint's support for TS >=7.1
+
+Oops! Something went wrong! :(
+
+ESLint: 10.8.1
+
+Error: typescript-eslint does not support TS 7.0.
+    at Object.<anonymous> (D:\SpecialTopics\student-services-portal\node_modules\.pnpm\typescript-eslint@8.67.0_eslint@10.8.1_typescript@7.0.2\node_modules\typescript-eslint\dist\index.js:52:11)
+    at Module._compile (node:internal/modules/cjs/loader:1830:14)
+    at Object..js (node:internal/modules/cjs/loader:1961:10)
+    at Module.load (node:internal/modules/cjs/loader:1553:32)
+    at Module._load (node:internal/modules/cjs/loader:1355:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at loadCJSModuleWithModuleLoad (node:internal/modules/esm/translators:326:3)
+    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:231:7)
+    at ModuleJob.run (node:internal/modules/esm/module_job:437:25)
+    at async node:internal/modules/esm/loader:639:26
+[ELIFECYCLE] Command failed with exit code 2.
+PS D:\SpecialTopics\student-services-portal> pnpm add -D typescript@npm:@typescript/typescript6
+✓ Lockfile passes supply-chain policies (verified 2m ago)
+Packages: +11 -11
++++++++++++-----------
+Progress: resolved 122, reused 94, downloaded 2, added 11, done
+
+dependencies:
++ typescript <- @typescript/typescript6 6.0.2
+
+devDependencies:
+- typescript 7.0.2
+
+Done in 8.1s using pnpm v11.22.0
+PS D:\SpecialTopics\student-services-portal> pnpm run lint
+✓ Lockfile passes supply-chain policies (verified 1m ago)
+Already up to date
+Progress: resolved 122, reused 87, downloaded 0, added 0, done
+Done in 1.9s using pnpm v11.22.0
+$ eslint .
+
+D:\SpecialTopics\student-services-portal\eslint.config.js
+  0:0  error  Parsing error: "parserOptions.project" has been provided for @typescript-eslint/parser.
+The file was not found in any of the provided project(s): eslint.config.js
+
+D:\SpecialTopics\student-services-portal\src\index.ts
+  29:1   warning  Unexpected console statement             no-console
+  36:11  warning  'ApiResponse' is defined but never used  @typescript-eslint/no-unused-vars
+  64:5   warning  Unexpected console statement             no-console
+  66:5   warning  Unexpected console statement             no-console
+  70:1   warning  Unexpected console statement             no-console
+  72:1   warning  Unexpected console statement             no-console
+
+✖ 7 problems (1 error, 6 warnings)
+
+[ELIFECYCLE] Command failed with exit code 1.
+PS D:\SpecialTopics\student-services-portal>
