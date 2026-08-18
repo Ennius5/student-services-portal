@@ -1,3 +1,7 @@
+import {
+  getStudentStatusLabel,
+  getStudentStatusLabelSafe,
+} from './getStudentStatusLabel.js';
 interface Student {
   id: number;
   name: string;
@@ -92,3 +96,10 @@ console.log('Invalid Data Incoming:');
 validateDataifStudent(invalidId);
 console.log('Data with missing name incoming');
 validateDataifStudent(missingName);
+
+console.log('--- Student Status Label Tests ---');
+console.log(getStudentStatusLabel('active')); // Active Student
+console.log(getStudentStatusLabel('inactive')); // Inactive Student
+console.log(getStudentStatusLabelSafe('Active')); // Active Student (case-insensitive)
+console.log(getStudentStatusLabelSafe('pending')); // Unknown Status
+console.log(getStudentStatusLabelSafe(42)); // Unknown Status
