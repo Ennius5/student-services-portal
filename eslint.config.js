@@ -16,6 +16,7 @@ export default [
 
   // 4. Project Specific Configuration
   {
+    files: ['src/**/*.ts'],
     languageOptions: {
       parserOptions: {
         project: './tsconfig.json',
